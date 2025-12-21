@@ -45,6 +45,5 @@ arithmeticsyscall:
   movl $SYS_arithmeticsyscall, %eax
   int $T_SYSCALL
   popl %ebx
-  ret
-
+  ret 
   SYSCALL(getlockstat)

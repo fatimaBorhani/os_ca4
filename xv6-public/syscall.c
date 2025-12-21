@@ -112,8 +112,7 @@ extern int sys_set_affinity(void);
 extern int sys_start_throughput_measurement(void);
 extern int sys_stop_throughput_measurement(void);
 extern int sys_print_process_info(void);
-extern int sys_getlockstat(void); // تعریف تابع خارجی (Extern)
-
+extern int sys_getlockstat(void); 
 static int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
 [SYS_exit]    sys_exit,

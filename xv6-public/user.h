@@ -1,6 +1,6 @@
 struct stat;
 struct rtcdate;
-int getlockstat(uint64 *score);
+int getlockstat(uint64 *score); 
 // system calls
 int fork(void);
 int exit(void) __attribute__((noreturn));

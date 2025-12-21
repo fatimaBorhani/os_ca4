@@ -282,7 +282,6 @@ sys_getlockstat(void)
  
   if(argptr(0, (void*)&score_ptr, NCPU * sizeof(uint64)) < 0)
     return -1;
-
   for(int i = 0; i < NCPU; i++) {
         if(tickslock.acq_count[i] > 0) {
       score_ptr[i] = tickslock.total_spins[i] / tickslock.acq_count[i];

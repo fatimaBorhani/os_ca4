@@ -22,7 +22,6 @@ int main() {
         }
     }
 
-
     for(i = 0; i < 6; i++) wait();
 
     printf(1, "\n--- Final Stats (Finished Quickly) ---\n");

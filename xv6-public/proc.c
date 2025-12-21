@@ -430,53 +430,45 @@ stop_throughput_measurement(void)
     release(&measurelock);
     return 0;
 }
-// proc.c
 
-// [NEW] Helper: Find the E-Core (even cpuid) with the fewest assigned processes
+
 static int
 find_lightest_e_core(void)
 {
     int lightest_cpu_id = -1;
-    int min_count = NPROC + 1; // Start with a value larger than max possible processes
-    
-    // Assumes cpus[] array is accessible and up-to-date
+    int min_count = NPROC + 1; 
     for (int i = 0; i < ncpu; i++) {
-        // E-Core has even cpuid. We assume cpuid() == i for this check.
+     
         if (i % 2 == 0) { 
-            // In a real system, you'd need a lock to safely read cpus[i].runnable_count
+         
             if (cpus[i].runnable_count < min_count) {
                 min_count = cpus[i].runnable_count;
                 lightest_cpu_id = i;
             }
         }
     }
-    // Return CPUID of the lightest E-core, or 0 if none found (assuming at least one E-core)
+  
     return (lightest_cpu_id == -1) ? 0 : lightest_cpu_id; 
 }
 
-// [NEW] Helper: Update the runnable_count for all CPUs based on assigned_cpu_id and state
-// This function needs ptable.lock to be held by the caller
+
 static void
 update_runnable_counts(void)
 {
-    // Reset counts
+
     for (int i = 0; i < ncpu; i++) {
         cpus[i].runnable_count = 0;
     }
 
-    // Recalculate counts
+
     struct proc *p;
     for (p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
-        // Only count runnable processes that are not currently running
         if (p->state == RUNNABLE && p->assigned_cpu_id >= 0 && p->assigned_cpu_id < ncpu) {
              cpus[p->assigned_cpu_id].runnable_count++;
         }
     }
 }
-// proc.c
 
-// [NEW] Logic to move processes from a busy E-core to a light P-core
-// [NEW] Logic to move processes from a busy E-core to a light P-core
 void
 process_mover(void)
 {
