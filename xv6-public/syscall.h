@@ -30,3 +30,5 @@
 #define SYS_print_process_info           29
 #define SYS_set_affinity                 30
 #define SYS_getlockstat 31
+#define SYS_plock_acquire 32
+#define SYS_plock_release 33

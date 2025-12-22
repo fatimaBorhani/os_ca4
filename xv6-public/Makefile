@@ -14,6 +14,7 @@ OBJS = \
 	mp.o\
 	picirq.o\
 	pipe.o\
+	plock.o\
 	proc.o\
 	sleeplock.o\
 	spinlock.o\
@@ -191,6 +192,7 @@ UPROGS=\
 	_test_fcfs\
 	_bb_test\
 	_locktest\
+	_plock_test\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)

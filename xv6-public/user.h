@@ -28,6 +28,8 @@ int copy_file(char*, char*);
 int grep_syscall(const char *keyword, const char *filename, char *user_buffer, int buffer_size);
 int show_process_family(int);
 int set_priority_syscall(int pid, int priority);
+int plock_acquire(int priority);
+int plock_release(void);
 // ulib.c
 int stat(const char*, struct stat*);
 char* strcpy(char*, const char*);

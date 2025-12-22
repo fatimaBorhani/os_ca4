@@ -37,6 +37,8 @@ SYSCALL(start_throughput_measurement)
 SYSCALL(stop_throughput_measurement)
 SYSCALL(print_process_info) 
 SYSCALL(set_affinity)
+SYSCALL(plock_acquire)
+SYSCALL(plock_release)
 .globl arithmeticsyscall
 arithmeticsyscall:
   pushl %ebx

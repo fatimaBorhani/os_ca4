@@ -197,10 +197,12 @@ void            switchkvm(void);
 int             copyout(pde_t*, uint, void*, uint);
 void            clearpteu(pde_t *pgdir, char *uva);
 
+// plock.c
+struct plock;
+void plock_init(struct plock *, char *);
+void plock_acquire(struct plock *, int);
+void plock_release(struct plock *);
+extern struct plock global_plock;
+
 // number of elements in fixed-size array
-#define NELEM(x) (sizeof(x)/sizeof((x)[0]))
-
-
-
-
-
+#define NELEM(x) (sizeof(x) / sizeof((x)[0]))
