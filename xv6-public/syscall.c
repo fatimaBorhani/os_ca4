@@ -115,6 +115,12 @@ extern int sys_print_process_info(void);
 extern int sys_getlockstat(void);
 extern int sys_plock_acquire(void);
 extern int sys_plock_release(void);
+extern int sys_lock_test_acquire(void);
+extern int sys_lock_test_release(void);
+extern int sys_rw_test_read_acquire(void);
+extern int sys_rw_test_read_release(void);
+extern int sys_rw_test_write_acquire(void);
+extern int sys_rw_test_write_release(void);
 static int (*syscalls[])(void) = {
     [SYS_fork] sys_fork,
     [SYS_exit] sys_exit,
@@ -149,6 +155,12 @@ static int (*syscalls[])(void) = {
     [SYS_getlockstat] sys_getlockstat,
     [SYS_plock_acquire] sys_plock_acquire,
     [SYS_plock_release] sys_plock_release,
+    [SYS_lock_test_acquire]  sys_lock_test_acquire,
+    [SYS_lock_test_release]  sys_lock_test_release,
+    [SYS_rw_test_read_acquire]  sys_rw_test_read_acquire,
+    [SYS_rw_test_read_release]  sys_rw_test_read_release,
+    [SYS_rw_test_write_acquire] sys_rw_test_write_acquire,  
+    [SYS_rw_test_write_release] sys_rw_test_write_release,
 };
 
 void

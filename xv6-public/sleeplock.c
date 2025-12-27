@@ -35,6 +35,13 @@ void
 releasesleep(struct sleeplock *lk)
 {
   acquire(&lk->lk);
+  if(lk-> locked && lk->pid != myproc()->pid)
+  {
+    cprintf("Error: Process %d tried to release lock owned by %d. Access Denied!\n", 
+           myproc()->pid, lk->pid);
+    release(&lk->lk);
+    return;
+  }
   lk->locked = 0;
   lk->pid = 0;
   wakeup(lk);
@@ -54,3 +61,58 @@ holdingsleep(struct sleeplock *lk)
 
 
 
+
+void
+initrwlock(struct rwlock *rw, char *name)
+{
+  initlock(&rw->lk, "rw_spinlock");
+  initsleeplock(&rw->sleep_lk, name);
+  rw->readers = 0;
+  rw->name = name;
+}
+
+void
+acquire_read(struct rwlock *rw)
+{
+  acquire(&rw->lk);
+  rw->readers++;
+  if (rw->readers == 1) {
+    release(&rw->lk);
+    acquiresleep(&rw->sleep_lk);
+  } else {
+    release(&rw->lk);
+  }
+}
+
+void
+release_read(struct rwlock *rw)
+{
+  acquire(&rw->lk);
+  if (rw->readers <= 0) {
+    release(&rw->lk);
+    return;
+  }
+  rw->readers--;
+  if (rw->readers == 0) {
+    release(&rw->lk);
+    releasesleep(&rw->sleep_lk);
+  } else {
+    release(&rw->lk);
+  }
+}
+
+void
+acquire_write(struct rwlock *rw)
+{
+  acquiresleep(&rw->sleep_lk);
+}
+
+void
+release_write(struct rwlock *rw)
+{
+  if(rw->sleep_lk.pid != myproc()->pid){
+    cprintf("Error: Process %d is not the writer owner!\n", myproc()->pid);
+    return;
+  }
+  releasesleep(&rw->sleep_lk);
+}

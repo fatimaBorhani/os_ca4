@@ -8,3 +8,10 @@ struct sleeplock {
   int pid;           // Process holding lock
 };
 
+
+struct rwlock {
+  struct spinlock lk;
+  struct sleeplock sleep_lk;
+  int readers;
+  char *name;
+};

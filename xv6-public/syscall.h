@@ -32,3 +32,11 @@
 #define SYS_getlockstat 31
 #define SYS_plock_acquire 32
 #define SYS_plock_release 33
+#define SYS_lock_test_acquire  34
+#define SYS_lock_test_release  35
+#define SYS_lock_test_acquire  36
+#define SYS_lock_test_release  37
+#define SYS_rw_test_read_acquire  38
+#define SYS_rw_test_read_release  39
+#define SYS_rw_test_write_acquire 40
+#define SYS_rw_test_write_release 41

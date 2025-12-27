@@ -47,3 +47,10 @@ int start_throughput_measurement(void);
 int stop_throughput_measurement(void);
 int print_process_info(int pid);
 int set_affinity(int pid, int cpu_id);
+int lock_test_acquire(void);
+int lock_test_release(void);
+
+int rw_test_read_acquire(void);
+int rw_test_read_release(void);
+int rw_test_write_acquire(void);
+int rw_test_write_release(void);

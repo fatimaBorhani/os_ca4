@@ -193,6 +193,8 @@ UPROGS=\
 	_bb_test\
 	_locktest\
 	_plock_test\
+	_testlock\
+	_rwtest\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)

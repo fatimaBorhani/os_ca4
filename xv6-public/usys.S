@@ -39,6 +39,12 @@ SYSCALL(print_process_info)
 SYSCALL(set_affinity)
 SYSCALL(plock_acquire)
 SYSCALL(plock_release)
+SYSCALL(lock_test_acquire)
+SYSCALL(lock_test_release)
+SYSCALL(rw_test_read_acquire)
+SYSCALL(rw_test_read_release)
+SYSCALL(rw_test_write_acquire)
+SYSCALL(rw_test_write_release)
 .globl arithmeticsyscall
 arithmeticsyscall:
   pushl %ebx

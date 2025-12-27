@@ -8,6 +8,7 @@
 #include "proc.h"
 #include "spinlock.h"
 #include "plock.h"
+#include "sleeplock.h"
 
 
 int
@@ -310,4 +311,61 @@ int sys_plock_release(void)
 {
     plock_release(&global_plock);
     return 0;
+}
+
+struct sleeplock tlock;
+int tlock_init_done = 0;
+
+struct rwlock test_rw;
+int rw_init_done = 0;
+
+int
+sys_lock_test_acquire(void)
+{
+  if(!tlock_init_done){
+    initsleeplock(&tlock, "test lock");
+    tlock_init_done = 1;
+  }
+  acquiresleep(&tlock);
+  return 0;
+}
+
+int
+sys_lock_test_release(void)
+{
+  if(!tlock_init_done) return -1;
+  releasesleep(&tlock);
+  return 0;
+}
+
+
+
+// سیستم‌کال برای خواندن (Reader)
+int sys_rw_test_read_acquire(void) {
+  if(!rw_init_done){
+    initrwlock(&test_rw, "test rw");
+    rw_init_done = 1;
+  }
+  acquire_read(&test_rw);
+  return 0;
+}
+
+int sys_rw_test_read_release(void) {
+  release_read(&test_rw);
+  return 0;
+}
+
+
+int sys_rw_test_write_acquire(void) {
+  if(!rw_init_done){
+    initrwlock(&test_rw, "test rw");
+    rw_init_done = 1;
+  }
+  acquire_write(&test_rw);
+  return 0;
+}
+
+int sys_rw_test_write_release(void) {
+  release_write(&test_rw);
+  return 0;
 }

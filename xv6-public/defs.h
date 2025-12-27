@@ -9,9 +9,11 @@ struct spinlock;
 struct sleeplock;
 struct stat;
 struct superblock;
+struct rwlock;
 int sys_start_throughput_measurement(void);
 int sys_stop_throughput_measurement(void);
 int sys_print_process_info(void);
+
 // bio.c
 void            binit(void);
 struct buf*     bread(uint, uint);
@@ -203,6 +205,12 @@ void plock_init(struct plock *, char *);
 void plock_acquire(struct plock *, int);
 void plock_release(struct plock *);
 extern struct plock global_plock;
+
+void initrwlock(struct rwlock*, char*);
+void acquire_read(struct rwlock*);
+void release_read(struct rwlock*);
+void acquire_write(struct rwlock*);
+void release_write(struct rwlock*);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x) / sizeof((x)[0]))
