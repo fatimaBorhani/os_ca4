@@ -1,0 +1,17 @@
+*.o
+*.d
+*.asm
+*.sym
+*.img
+*.out
+vectors.S
+bootblock
+initcode
+initcode.out
+kernel
+xv6.img
+fs.img
+.gdbinit
+qemu.log
+*.pyc
+__pycache__/
